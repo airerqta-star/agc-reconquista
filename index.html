@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGC · Agencia Gubernamental de Control · Reconquista</title>
+    <meta name="description" content="Portal digital de la Agencia Gubernamental de Control — Municipalidad de Reconquista, Santa Fe, Argentina.">
+    <meta property="og:title" content="AGC · Agencia Gubernamental de Control">
+    <meta property="og:description" content="Portal digital de herramientas y sistemas de la Agencia Gubernamental de Control — Municipalidad de Reconquista.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vino: #722F37;
+            --vino-deep: #5A1A22;
+            --vino-light: #8B3A42;
+            --oro: #C9A84C;
+            --oro-soft: #D4B96A;
+            --crema: #FAF6F0;
+            --crema-dark: #F0EBE3;
+            --gris-texto: #3A3A3A;
+            --gris-suave: #6B6B6B;
+            --blanco: #FFFFFF;
+            --sombra: 0 2px 20px rgba(114, 47, 55, 0.08);
+            --sombra-hover: 0 8px 32px rgba(114, 47, 55, 0.15);
+            --radius: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--crema);
+            color: var(--gris-texto);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: linear-gradient(135deg, var(--vino-deep) 0%, var(--vino) 50%, var(--vino-light) 100%);
+            color: var(--blanco);
+            padding: 2.5rem 1.5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--oro);
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            margin-bottom: 1.2rem;
+            animation: fadeDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            animation: fadeDown 0.8s ease-out 0.1s both;
+        }
+
+        .header h1 span {
+            display: block;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            color: rgba(255, 255, 255, 0.75);
+            margin-top: 0.3rem;
+        }
+
+        .header-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--oro);
+            margin: 1rem auto;
+            animation: fadeDown 0.8s ease-out 0.2s both;
+        }
+
+        .header-sub {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 300;
+            animation: fadeDown 0.8s ease-out 0.3s both;
+        }
+
+        /* ── ÁREAS ── */
+        .areas-strip {
+            background: var(--vino-deep);
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.5rem;
+            border-bottom: 2px solid var(--oro);
+        }
+
+        .areas-strip span {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.55);
+            transition: color var(--transition);
+        }
+
+        .areas-strip span:hover {
+            color: var(--oro);
+        }
+
+        .areas-strip span:not(:last-child)::after {
+            content: '·';
+            margin-left: 1.5rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ── MAIN ── */
+        .main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--vino);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--vino), transparent);
+            opacity: 0.2;
+        }
+
+        /* ── CARDS GRID ── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: var(--radius);
+            padding: 1.6rem;
+            box-shadow: var(--sombra);
+            border: 1px solid rgba(114, 47, 55, 0.06);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--vino), var(--oro));
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .card-icon.inspecciones { background: rgba(114, 47, 55, 0.1); color: var(--vino); }
+        .card-icon.habilitaciones { background: rgba(201, 168, 76, 0.15); color: #8B7025; }
+        .card-icon.mediacion { background: rgba(76, 132, 168, 0.12); color: #3A7CA5; }
+        .card-icon.ninez { background: rgba(106, 168, 79, 0.12); color: #4A8A30; }
+        .card-icon.assal { background: rgba(168, 100, 76, 0.12); color: #A0522D; }
+        .card-icon.capacitacion { background: rgba(128, 90, 150, 0.12); color: #6B4C8A; }
+        .card-icon.general { background: rgba(114, 47, 55, 0.08); color: var(--vino); }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gris-texto);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-area {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--vino-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--gris-suave);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .card-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--crema-dark);
+        }
+
+        .card-status .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4CAF50;
+        }
+
+        .card-status .dot.dev { background: var(--oro); }
+        .card-status .dot.planned { background: #B0B0B0; }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            background: var(--blanco);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--sombra);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(114, 47, 55, 0.06);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--vino);
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--gris-suave);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--vino-deep);
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.75rem;
+            line-height: 1.8;
+        }
+
+        .footer strong {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+        }
+
+        .footer .powered {
+            margin-top: 0.5rem;
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            animation: fadeUp 0.6s ease-out both;
+        }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.3s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.4s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .header { padding: 2rem 1.2rem 2.5rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .areas-strip { gap: 0.3rem 1rem; padding: 0.8rem 1rem; }
+            .areas-strip span { font-size: 0.6rem; }
+            .main { padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-badge">Municipalidad de Reconquista</div>
+            <h1>
+                Agencia Gubernamental de Control
+                <span>Portal Digital de Herramientas y Sistemas</span>
+            </h1>
+            <div class="header-divider"></div>
+            <p class="header-sub">Secretaría de Control Público · Reconquista, Santa Fe</p>
+        </div>
+    </header>
+
+    <!-- ÁREAS -->
+    <div class="areas-strip">
+        <span>Inspección General</span>
+        <span>Habilitaciones</span>
+        <span>ASSAL</span>
+        <span>Mediación Comunitaria</span>
+        <span>AGC</span>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- STATS -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Áreas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="countProjects">0</div>
+                <div class="stat-label">Herramientas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2025–26</div>
+                <div class="stat-label">Período</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Open Source</div>
+            </div>
+        </div>
+
+        <!-- HERRAMIENTAS -->
+        <div class="section-label">Herramientas y Sistemas</div>
+        <div class="cards-grid">
+
+            <!-- CARD: Dashboard Higiene Urbana -->
+            <a class="card" href="dashboard-higiene/" title="Abrir Dashboard de Higiene Urbana">
+                <div class="card-icon inspecciones">🏘️</div>
+                <div class="card-area">Inspección General</div>
+                <div class="card-title">Dashboard Higiene Urbana</div>
+                <div class="card-desc">Panel público de seguimiento de propiedades e inspecciones por barrio, con métricas y estado de cumplimiento.</div>
+                <div class="card-status"><span class="dot"></span> Activo</div>
+            </a>
+
+            <!-- CARD: Panel de Tareas -->
+            <a class="card" href="panel-tareas/" title="Abrir Panel de Tareas">
+                <div class="card-icon general">📋</div>
+                <div class="card-area">AGC · Todas las áreas</div>
+                <div class="card-title">Panel de Control de Tareas</div>
+                <div class="card-desc">Sistema de seguimiento de objetivos y actividades con métricas por área, delegación por etapas e indicadores de avance.</div>
+                <div class="card-status"><span class="dot"></span> Activo</div>
+            </a>
+
+            <!-- CARD: Programa Niñez -->
+            <a class="card" href="programa-ninez/" title="Abrir Programa Niñez">
+                <div class="card-icon ninez">👶</div>
+                <div class="card-area">Inspección General</div>
+                <div class="card-title">Programa Protección de Niñez</div>
+                <div class="card-desc">Dashboard interactivo y formulario de intervención nocturna para el programa de protección de derechos de niñez.</div>
+                <div class="card-status"><span class="dot"></span> Activo</div>
+            </a>
+
+            <!-- CARD: Infracciones -->
+            <a class="card" href="infracciones/" title="Abrir Sistema de Infracciones">
+                <div class="card-icon inspecciones">⚖️</div>
+                <div class="card-area">Inspección General</div>
+                <div class="card-title">Registro de Infracciones</div>
+                <div class="card-desc">Sistema de gestión de expedientes de infracciones municipales con sanciones, exportación a Excel y búsqueda avanzada.</div>
+                <div class="card-status"><span class="dot"></span> Activo</div>
+            </a>
+
+            <!-- CARD: Capacitación -->
+            <a class="card" href="capacitacion/" title="Abrir Plataforma de Capacitación">
+                <div class="card-icon capacitacion">🎓</div>
+                <div class="card-area">AGC · Formación</div>
+                <div class="card-title">Plataforma de Capacitación</div>
+                <div class="card-desc">Herramientas de formación para inspectores y personal, incluyendo módulos de estudio interactivos.</div>
+                <div class="card-status"><span class="dot dev"></span> En desarrollo</div>
+            </a>
+
+            <!-- CARD: Mediación -->
+            <a class="card" href="mediacion/" title="Abrir Mediación Comunitaria">
+                <div class="card-icon mediacion">🤝</div>
+                <div class="card-area">Mediación Comunitaria</div>
+                <div class="card-title">Gestión de Mediaciones</div>
+                <div class="card-desc">Sistema de seguimiento de casos de mediación comunitaria, generador de cédulas de citación y documentación.</div>
+                <div class="card-status"><span class="dot dev"></span> En desarrollo</div>
+            </a>
+
+        </div>
+
+        <!-- DOCUMENTOS Y HERRAMIENTAS MENORES -->
+        <div class="section-label">Documentos e Infografías</div>
+        <div class="cards-grid">
+
+            <a class="card" href="infografias/" title="Ver Infografías">
+                <div class="card-icon general">📊</div>
+                <div class="card-area">AGC · Comunicación</div>
+                <div class="card-title">Infografías Institucionales</div>
+                <div class="card-desc">Material visual para campañas públicas: pirotecnia, higiene de terrenos, vehículos de tracción animal y más.</div>
+                <div class="card-status"><span class="dot"></span> Activo</div>
+            </a>
+
+            <a class="card" href="generadores/" title="Abrir Generadores">
+                <div class="card-icon habilitaciones">📄</div>
+                <div class="card-area">AGC · Legales</div>
+                <div class="card-title">Generadores de Documentos</div>
+                <div class="card-desc">Generador de sentencias, cédulas, actas de infracción y memos institucionales con datos prellenados.</div>
+                <div class="card-status"><span class="dot"></span> Activo</div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <strong>Agencia Gubernamental de Control</strong> · Secretaría de Control Público<br>
+        Municipalidad de Reconquista · Santa Fe · Argentina<br>
+        <div class="powered">Powered by Claude · Anthropic AI</div>
+    </footer>
+
+    <!-- COUNTER ANIMATION -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.cards-grid .card');
+            const counter = document.getElementById('countProjects');
+            const total = cards.length;
+            let current = 0;
+            const duration = 800;
+            const step = duration / total;
+
+            const animate = () => {
+                if (current < total) {
+                    current++;
+                    counter.textContent = current;
+                    setTimeout(animate, step);
+                }
+            };
+            setTimeout(animate, 400);
+        });
+    </script>
+
+</body>
+</html>
