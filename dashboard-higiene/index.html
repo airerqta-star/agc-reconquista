@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Higiene Urbana | AGC Reconquista</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763866260/logoagc_jkb5my.jpg">
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763866260/logoagc_jkb5my.jpg">
+    
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Dashboard Higiene Urbana | AGC Reconquista">
+    <meta name="description" content="Panel de control de Higiene Urbana - Agencia Gubernamental de Control, Municipalidad de Reconquista, Santa Fe. Seguimiento de inmuebles, inspecciones y estado de trámites.">
+    <meta name="author" content="Agencia Gubernamental de Control - Municipalidad de Reconquista">
+    <meta name="keywords" content="higiene urbana, reconquista, santa fe, agc, municipalidad, inspecciones, control">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://agc-reconquista.github.io/dashboard-higiene-urbana/">
+    <meta property="og:title" content="Dashboard Higiene Urbana | AGC Reconquista">
+    <meta property="og:description" content="Panel de control de Higiene Urbana - Agencia Gubernamental de Control, Municipalidad de Reconquista. Seguimiento de inmuebles relevados, inspecciones y trámites en tiempo real.">
+    <meta property="og:image" content="https://res.cloudinary.com/dthg9wo6r/image/upload/v1769351600/dashboardmaleza_wvchsi.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="AGC Reconquista">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://agc-reconquista.github.io/dashboard-higiene-urbana/">
+    <meta name="twitter:title" content="Dashboard Higiene Urbana | AGC Reconquista">
+    <meta name="twitter:description" content="Panel de control de Higiene Urbana - Agencia Gubernamental de Control, Municipalidad de Reconquista. Seguimiento de inmuebles relevados.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/dthg9wo6r/image/upload/v1769351600/dashboardmaleza_wvchsi.jpg">
+    
+    <!-- WhatsApp -->
+    <meta property="og:image:alt" content="Dashboard Higiene Urbana - AGC Reconquista">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#00d48a">
+    <meta name="msapplication-TileColor" content="#0a0a0f">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-card-hover: #22222e;
+            --text-primary: #ffffff;
+            --text-secondary: #8b8b9e;
+            --text-muted: #5c5c6e;
+            --accent-green: #00d48a;
+            --accent-green-glow: rgba(0, 212, 138, 0.15);
+            --accent-red: #ff4757;
+            --accent-red-glow: rgba(255, 71, 87, 0.15);
+            --accent-yellow: #ffc048;
+            --accent-yellow-glow: rgba(255, 192, 72, 0.15);
+            --accent-blue: #4a9eff;
+            --accent-blue-glow: rgba(74, 158, 255, 0.15);
+            --accent-purple: #a855f7;
+            --accent-purple-glow: rgba(168, 85, 247, 0.15);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(255, 255, 255, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+                    if (typeof valB === 'string') valB = valB.toLowerCase();
+                    if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+                    if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+                    return 0;
+                });
+            }
+
+            currentPage = 1;
+            renderTable();
+            updateSummary();
+        }
+
+        function updateSummary() {
+            document.getElementById('filteredCount').textContent = filteredData.length;
+            document.getElementById('criticoCount').textContent = filteredData.filter(r => r[4] === 'Crítico').length;
+            document.getElementById('notificadoCount').textContent = filteredData.filter(r => r[5] === 'Notificado').length;
+        }
+
+        function renderTable() {
+            const totalPages = Math.ceil(filteredData.length / ITEMS_PER_PAGE);
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const end = start + ITEMS_PER_PAGE;
+            const pageData = filteredData.slice(start, end);
+
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages || 1;
+            document.getElementById('showingCount').textContent = pageData.length;
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+
+            tableBody.innerHTML = pageData.map(row => `
+                <tr>
+                    <td>${row[0]}</td>
+                    <td>${row[1]}</td>
+                    <td>${row[2]}</td>
+                    <td>${row[3]}</td>
+                    <td><span class="badge ${getBadgeClass(row[4], 'higiene')}">${row[4]}</span></td>
+                    <td><span class="badge ${getBadgeClass(row[5], 'tramite')}">${row[5]}</span></td>
+                    <td>${row[7]}</td>
+                    <td>${row[8]}</td>
+                    <td>${row[9]}</td>
+                </tr>
+            `).join('');
+
+            // Update sort indicators
+            document.querySelectorAll('.data-table th').forEach(th => {
+                th.classList.remove('sorted-asc', 'sorted-desc');
+                if (th.dataset.sort === sortColumn) {
+                    th.classList.add(sortDirection === 'asc' ? 'sorted-asc' : 'sorted-desc');
+                }
+            });
+        }
+
+        // Event listeners
+        filterBarrio.addEventListener('change', filterAndSort);
+        filterEstadoHigiene.addEventListener('change', filterAndSort);
+        filterEstadoTramite.addEventListener('change', filterAndSort);
+        filterFecha.addEventListener('change', filterAndSort);
+        searchInput.addEventListener('input', filterAndSort);
+
+        document.getElementById('prevBtn').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+        document.getElementById('nextBtn').addEventListener('click', () => { const totalPages = Math.ceil(filteredData.length / ITEMS_PER_PAGE); if (currentPage < totalPages) { currentPage++; renderTable(); } });
+
+        document.querySelectorAll('.data-table th[data-sort]').forEach(th => {
+            th.addEventListener('click', () => {
+                const col = th.dataset.sort;
+                if (sortColumn === col) {
+                    sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    sortColumn = col;
+                    sortDirection = 'asc';
+                }
+                filterAndSort();
+            });
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Initial render
+        filterAndSort();
+    </script>
+
+    <!-- Medidas disuasorias básicas (no son seguridad real) -->
+    <script>
+        // Deshabilitar clic derecho
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        
+        // Deshabilitar atajos de teclado comunes para ver código
+        document.addEventListener('keydown', e => {
+            // F12
+            if (e.key === 'F12') e.preventDefault();
+            // Ctrl+Shift+I (DevTools)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') e.preventDefault();
+            // Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') e.preventDefault();
+            // Ctrl+U (Ver código fuente)
+            if (e.ctrlKey && e.key === 'u') e.preventDefault();
+            // Ctrl+S (Guardar)
+            if (e.ctrlKey && e.key === 's') e.preventDefault();
+        });
+        
+        // Deshabilitar arrastrar elementos
+        document.addEventListener('dragstart', e => e.preventDefault());
+    </script>
+</body>
+</html>
